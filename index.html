@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Happy 15th USAversary Indhuja Murali!</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #141E30;
+      background: linear-gradient(135deg, #141E30 0%, #243B55 100%);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .centered {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+      background: linear-gradient(90deg, #ff8c00, #ffd700, #adff2f, #00fa9a, #00bfff, #ee82ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p {
+      font-size: 1.3em;
+      margin-top: 0.5em;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5em; }
+      p { font-size: 1em; }
+    }
+    #fireworks-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="centered">
+    <h1>Congratulations, Indhuja Murali!</h1>
+    <p>
+      🎉 Happy 15th USAversary! 🎉<br>
+      Celebrating 15 years since you arrived in the USA.<br>
+      Here’s to your journey, achievements, and the adventures ahead!
+    </p>
+  </div>
+  <canvas id="fireworks-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <!-- Confetti JS (canvas-confetti CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Fireworks JS (fireworks-js CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.0/dist/fireworks.js"></script>
+  <script>
+    // Confetti burst every second for first 5 seconds
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+
+    function fireConfetti() {
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff8c00', '#ffd700', '#adff2f', '#00fa9a', '#00bfff', '#ee82ee']
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      setTimeout(fireConfetti, i * 1000);
+    }
+    // Fireworks
+    const fireworks = new Fireworks.default(document.getElementById('fireworks-canvas'), {
+      rocketsPoint: 50,
+      hue: { min: 0, max: 360 },
+      delay: { min: 15, max: 30 },
+      speed: 3,
+      acceleration: 1.05,
+      friction: 0.97,
+      gravity: 1.5,
+      particles: 100,
+      trace: 3,
+      explosion: 7,
+      autoresize: true,
+      brightness: { min: 50, max: 80 },
+      boundaries: {
+        top: 50,
+        bottom: confettiCanvas.height,
+        left: 50,
+        right: confettiCanvas.width
+      },
+      sound: {
+        enabled: true,
+        files: [
+          'https://fireworks.js.org/sounds/explosion0.mp3',
+          'https://fireworks.js.org/sounds/explosion1.mp3',
+          'https://fireworks.js.org/sounds/explosion2.mp3'
+        ],
+        volume: { min: 4, max: 8 }
+      }
+    });
+    fireworks.start();
+    // Resize canvases on window resize
+    window.addEventListener('resize', () => {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      fireworks.options.boundaries.bottom = confettiCanvas.height;
+      fireworks.options.boundaries.right = confettiCanvas.width;
+    });
+  </script>
+</body>
+</html>
